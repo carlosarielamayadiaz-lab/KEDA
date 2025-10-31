@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEDA Vision</title>
+    <link rel="stylesheet" href="creativo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+      
+        <ul>
+           
+            <li><a href="#"> <button class="hamburger" aria-label="Toggle menu"><i class="fas fa-bars"></i></button></a></li>
+            <li class="imagen"><a href="#"><img src="ChatGPT Image 6 oct 2025, 20_11_19.png" alt="Logo"></a></li>
+            <li><a href="#">INICIO</a></li>
+            <li><a href="#TECNOLOGIAS">TECNOLOGIAS</a></li>
+            <li><a href="#nosotros">NOSOTROS</a></li>
+            <li><a href="#contacto">CONTACTO</a></li>
+            <li><a href="#">SERVICIOS</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="texto" id ="inicio">
+            <p class="titu">KEDA Vision</p>
+            <h1 class="eslogan">Vigilamos por ti, incluso cuando duermes.</h1>
+            <p class="info">KEDA Visión es una empresa dedicada a brindar soluciones tecnológicas en el área de videovigilancia y seguridad, especializada en la instalación y mantenimiento de sistemas de cámaras de seguridad.</p>
+            <button class="boton">Contáctanos</button>
+        </div>
+        <img src="70a38cef-9cfa-4dc8-a725-37cd7bb107fa.png" alt="imagen de instalación">
+    </header>
+
+    <section class="servicio" id="servicios"> 
+    <p class="titu2">Servicios</p>
+    <div class="contenedor-servicios">
+        <article>
+            <p>INSTALACION DE CAMARAS</p>
+            <img src="instalacion-de-una-camara-de-seguridad-paso-3-3735339.jpg" alt="camara">
+            <p>Tenemos las mejores instalaciones del mercado con herramientas especializadas</p>
+            <button class="saber">Saber Más</button>
+        </article>
+        <article>
+            <p>MANTENIMIENTO</p>
+            <img src="1.jpeg" alt="camara">
+            <p>Además de instalación también ofrecemos el mantenimiento de calidad</p>
+            <button class="saber">Saber Más</button>
+        </article>
+        <article id="TECNOLOGIAS">
+            <p>TECNOLOGIAS</p>
+            <img src="cama1.jpg" alt="camara">
+            <p>Muchísimo texto</p>
+            <button class="saber">Saber Más</button>
+        </article>
+        <article>
+            <p>SEGURIDAD</p>
+            <img src="mantemiento.jpeg" alt="camara">
+            <p>Muchísimo texto</p>
+            <button class="saber">Saber Más</button>
+        </article>
+        <article>
+            <p>PRIVACIDAD</p>
+            <img src="privacidad.jpeg" alt="camara">
+            <p>Muchísimo texto</p>
+            <button class="saber">Saber Más</button>
+        </article>
+    </div>
+</section>
+
+    <section class="nosotros" id="nosotros">
+        <p class="p">Sobre Nosotros</p>
+        <div class="contenedor-nosotros">
+            <div class="contenedor">
+                <h3>Quiénes Somos</h3>
+                <img src="mantenimiento.jpeg" alt="nosotros">
+                <p>Somos una empresa dedicada a la instalación y mantenimiento de sistemas de videovigilancia, comprometida con la seguridad y confianza de nuestros clientes.</p>
+                <button class="saber">Saber Más</button>
+            </div>
+            <div class="contenedor">
+                <h3>Misión</h3>
+                <img src="ele.jpg" alt="mision">
+                <p>Nuestra misión es brindar soluciones tecnológicas de seguridad adaptadas a las necesidades de hogares y negocios, priorizando la calidad y la atención personalizada.</p>
+                <button class="saber">Saber Más</button>
+            </div>
+            <div class="contenedor">
+                <h3>Visión</h3>
+                <img src="ele.jpg" alt="vision">
+                <p>Ser una empresa reconocida a nivel nacional por ofrecer sistemas de videovigilancia modernos, confiables y accesibles para todos.</p>
+                <button class="saber">Saber Más</button>
+            </div>
+            <div class="contenedor">
+                <h3>Valores</h3>
+                <img src="ele.jpg" alt="valores">
+                <p>Basamos nuestro trabajo en la confianza, innovación, cercanía, ética y respeto a la privacidad de nuestros clientes.</p>
+                <button class="saber">Saber Más</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="contacto" id="contacto">
+        <div class="redes">
+            <p class="redesp">REDES SOCIALES - CONTACTO</p>
+            <div class="redes-sociales">
+                <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/1234567890" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="nombre-empresa">KEDA VISION</p>
+        <p class="lema">Vigilamos por ti, incluso cuando duermes</p>
+        <div class="red-footer">
+            <a href="https://wa.me/1234567890" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="copyright">DERECHOS DE AUTOR 2025</p>
+    </footer>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navUl = document.querySelector('nav ul');
+
+        hamburger.addEventListener('click', () => {
+            navUl.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                        navUl.classList.remove('active'); // Close menu on mobile
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

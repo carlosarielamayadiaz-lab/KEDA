@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data:;">
+    <title>KEDA Vision - Seguridad y Videovigilancia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: rgba(246, 247, 246, 0.815);
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(to right, rgba(197, 113, 113, 0.7), rgba(74, 74, 148, 0.7));
+            border-radius: 20px;
+            z-index: 2;
+            margin: 20px auto;
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0.5rem 1rem;
+        }
+
+        .imagen img {
+            height: 80px;
+            width: 80px;
+            border-radius: 50%;
+            margin-right: 50px;
+            transition: transform 0.3s ease;
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 8px 14px;
+            text-decoration: none;
+            color: rgb(240, 233, 233);
+            font-size: 20px;
+            font-weight: bold;
+            transition: transform 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+            border-radius: 6px;
+        }
+
+        nav li:hover a {
+            color: rgb(10, 10, 10);
+            transform: scale(1.1);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: rgb(240, 233, 233);
+            cursor: pointer;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        /* Header */
+        header {
+            background-image: url("/* Replace with optimized background image */");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 95%;
+            margin: 20px auto;
+            margin-bottom: 100px;
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #f8f8f8;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        header .texto {
+            margin: 2rem;
+            color: white;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            transition: background-color 0.3s ease;
+        }
+
+        .titu {
+            color: rgb(231, 138, 24);
+            font-size: 45px;
+            text-align: center;
+            font-weight: bold;
+            margin: 20px auto;
+            transition: 0.6s ease;
+        }
+
+        .titu:hover {
+            font-size: 55px;
+            cursor: pointer;
+        }
+
+        .eslogan {
+            font-size: 30px;
+            text-align: center;
+            font-weight: bold;
+            margin: 10px auto;
+            color: rgb(237, 237, 240);
+            transition: 0.6s ease;
+        }
+
+        .eslogan:hover {
+            color: rgb(27, 78, 218);
+            font-size: 35px;
+            cursor: pointer;
+        }
+
+        .info {
+            font-size: 15px;
+            text-align: center;
+            font-weight: bold;
+            margin: 0 auto;
+        }
+
+        header img {
+            height: 50%;
+            width: 25%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+            border-radius: 20px;
+            margin: 2rem;
+        }
+
+        header img:hover {
+            transform: scale(1.1) translate(-20px, 10px);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        .boton {
+            background-color: rgb(62, 187, 13);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 15px;
+            margin: 15px auto;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .boton:hover {
+            transform: scale(1.2);
+            background-color: rgb(14, 85, 218);
+            cursor: pointer;
+        }
+
+        /* Servicios */
+        .servicios {
+            width: 95%;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .titu2 {
+            font-size: 30px;
+            font-weight: bold;
+            color: rgb(24, 22, 22);
+            text-align: center;
+            margin-bottom: 30px;
+            transition: 0.8s ease;
+        }
+
+        .titu2:hover {
+            color: black;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        .servicio {
+            width: 95%;
+            margin: auto;
+            border: none;
+            border-radius: 20px;
+            background-color: #f5f5f5;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .servicio::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url("/* Replace with optimized background image */");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.2;
+            z-index: 0;
+            border-radius: 20px;
+        }
+
+        article {
+            width: 380px;
+            height: 380px;
+            border: none;
+            border-radius: 20px;
+            display: flex;
+            background-color: white;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            transition: 0.7s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        article:hover {
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+
+        article p {
+            font-size: 20px;
+            font-weight: bold;
+            color: rgb(19, 18, 18);
+        }
+
+        article img {
+            width: 70%;
+            height: 130px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .saber {
+            background-color: rgb(14, 85, 218);
+            color: white;
+            width: 100px;
+            height: 50px;
+            border-radius: 30px;
+            border: none;
+            font-size: 15px;
+            font-weight: 200;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .saber:hover {
+            background-color: rgb(0, 0, 0);
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        /* Nosotros */
+        .nosotros {
+            width: 95%;
+            background-image: url("/* Replace with optimized background image */");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 100px auto 0 auto;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            padding: 40px 20px;
+            border: none;
+            text-align: center;
+        }
+
+        .p {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: black;
+        }
+
+        .contenedor-nosotros {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .contenedor {
+            flex: 1 1 250px;
+            background: rgba(240, 235, 235, 0.6);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .contenedor:hover {
+            transform: scale(1.05);
+        }
+
+        .contenedor img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Contacto */
+        .contacto {
+            width: 95%;
+            margin: 100px auto 50px auto;
+            border-radius: 20px;
+            background-color: #080808;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            padding: 40px 20px;
+            border: none;
+            text-align: center;
+        }
+
+        .redesp {
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .redes-sociales {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .redes-sociales a {
+            display: flex;
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s ease;
+        }
+
+        .redes-sociales a[href*="facebook"] { background-color: #1877F2; }
+        .redes-sociales a[href*="instagram"] {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+        }
+        .redes-sociales a[href*="wa.me"] { background-color: #25D366; }
+        .redes-sociales a[href*="youtube"] { background-color: #FF0000; }
+
+        .redes-sociales a:hover {
+            transform: scale(1.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 3px solid #00bcd4;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        footer .red-footer a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            color: white;
+            background-color: #25D366;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            margin: 10px;
+        }
+
+        footer .red-footer a:hover {
+            transform: scale(1.2);
+        }
+
+        footer .nombre-empresa {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        footer .lema {
+            font-style: italic;
+            font-size: 16px;
+        }
+
+        footer .copyright {
+            font-size: 14px;
+            margin-top: 15px;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            header {
+                flex-direction: column;
+                height: auto;
+                padding: 2rem;
+            }
+
+            header .texto {
+                width: 100%;
+                margin: 1rem;
+                height: auto;
+            }
+
+            header img {
+                width: 80%;
+                height: auto;
+                margin: 1rem auto;
+            }
+
+            .contenedor {
+                flex: 1 1 45%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                position: relative;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: linear-gradient(to right, rgba(197, 113, 113, 0.9), rgba(74, 74, 148, 0.9));
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                padding: 1rem;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .imagen img {
+                margin: 0 auto;
+            }
+
+            .titu {
+                font-size: 35px;
+            }
+
+            .titu:hover {
+                font-size: 40px;
+            }
+
+            .eslogan {
+                font-size: 24px;
+            }
+
+            .eslogan:hover {
+                font-size: 28px;
+            }
+
+            .info {
+                font-size: 14px;
+            }
+
+            article {
+                width: 100%;
+                height: auto;
+                padding: 1rem;
+            }
+
+            .contenedor {
+                flex: 1 1 100%;
+            }
+
+            .redes-sociales a {
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .titu {
+                font-size: 28px;
+            }
+
+            .titu:hover {
+                font-size: 32px;
+            }
+
+            .eslogan {
+                font-size: 20px;
+            }
+
+            .eslogan:hover {
+                font-size: 22px;
+            }
+
+            .info {
+                font-size: 12px;
+            }
+
+            .boton, .saber {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+
+            .titu2 {
+                font-size: 24px;
+            }
+
+            .titu2:hover {
+                font-size: 28px;
+            }
+
+            .p {
+                font-size: 32px;
+            }
+
+            .redesp {
+                font-size: 24px;
+            }
+
+            .redes-sociales a {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            footer .nombre-empresa {
+                font-size: 20px;
+            }
+
+            footer .lema {
+                font-size: 14px;
+            }
+
+            footer .copyright {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <button class="hamburger" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+        <ul>
+            <li class="imagen"><a href="#inicio"><img src="/* Replace with logo image */" alt="KEDA Vision Logo"></a></li>
+            <li><a href="#inicio">INICIO</a></li>
+            <li><a href="#tecnologias">TECNOLOGÍAS</a></li>
+            <li><a href="#nosotros">NOSOTROS</a></li>
+            <li><a href="#contacto">CONTACTO</a></li>
+            <li><a href="#servicios">SERVICIOS</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio">
+        <div class="texto">
+            <p class="titu">KEDA Vision</p>
+            <h1 class="eslogan">Vigilamos por ti, incluso cuando duermes.</h1>
+            <p class="info">KEDA Visión es una empresa dedicada a brindar soluciones tecnológicas en el área de videovigilancia y seguridad, especializada en la instalación y mantenimiento de sistemas de cámaras de seguridad.</p>
+            <button class="boton">Contáctanos</button>
+        </div>
+        <img src="70a38cef-9cfa-4dc8-a725-37cd7bb107fa.png" alt="Instalación de cámaras de seguridad">
+    </header>
+
+    <section class="servicios" id="servicios">
+        <p class="titu2">Servicios</p>
+        <div class="contenedor-servicios">
+            <div class="servicio">
+                <article>
+                    <p>INSTALACIÓN DE CÁMARAS</p>
+                    <img src="instalacion-de-una-camara-de-seguridad-paso-3-3735339.jpg" alt="Instalación de cámaras de seguridad">
+                    <p>Tenemos las mejores instalaciones del mercado con herramientas especializadas.</p>
+                    <button class="saber">Saber Más</button>
+                </article>
+                <article>
+                    <p>MANTENIMIENTO</p>
+                    <img src="mantemiento.jpeg" alt="Mantenimiento de cámaras">
+                    <p>Además de instalación, también ofrecemos mantenimiento de calidad.</p>
+                    <button class="saber">Saber Más</button>
+                </article>
+                <article id="tecnologias">
+                    <p>TECNOLOGÍAS</p>
+                    <img src="cama1.jpg" alt="Tecnologías de seguridad">
+                    <p>Implementamos las últimas innovaciones en videovigilancia.</p>
+                    <button class="saber">Saber Más</button>
+                </article>
+                <article>
+                    <p>SEGURIDAD</p>
+                    <img src="seguidad.jpg" alt="Soluciones de seguridad">
+                    <p>Protegemos lo que más importa con sistemas confiables.</p>
+                    <button class="saber">Saber Más</button>
+                </article>
+                <article>
+                    <p>PRIVACIDAD</p>
+                    <img src="privacidad.jpeg" alt="Privacidad en videovigilancia">
+                    <p>Garantizamos la protección de datos y privacidad de nuestros clientes.</p>
+                    <button class="saber">Saber Más</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="nosotros" id="nosotros">
+        <p class="p">Sobre Nosotros</p>
+        <div class="contenedor-nosotros">
+            <div class="contenedor">
+                <h3>Quiénes Somos</h3>
+                <img src="mantemiento.jpeg" alt="Equipo de KEDA Vision">
+                <p>Somos una empresa dedicada a la instalación y mantenimiento de sistemas de videovigilancia, comprometida con la seguridad y confianza de nuestros clientes.</p>
+                <button class="saber">Saber Más</button>
+            </div>
+            <div class="contenedor">
+                <h3>Misión</h3>
+                <img src="ele.jpg" alt="Misión de KEDA Vision">
+                <p>Nuestra misión es brindar soluciones tecnológicas de seguridad adaptadas a las necesidades de hogares y negocios, priorizando la calidad y la atención personalizada.</p>
+                <button class="saber">Saber Más</button>
+            </div>
+            <div class="contenedor">
+                <h3>Visión</h3>
+                <img src="ele.jpg" alt="Visión de KEDA Vision">
+                <p>Ser una empresa reconocida a nivel nacional por ofrecer sistemas de videovigilancia modernos, confiables y accesibles para todos.</p>
+                <button class="saber">Saber Más</button>
+            </div>
+            <div class="contenedor">
+                <h3>Valores</h3>
+                <img src="ele.jpg" alt="Valores de KEDA Vision">
+                <p>Basamos nuestro trabajo en la confianza, innovación, cercanía, ética y respeto a la privacidad de nuestros clientes.</p>
+                <button class="saber">Saber Más</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="contacto" id="contacto">
+        <div class="redes">
+            <p class="redesp">REDES SOCIALES-CONTACTO</p>
+            <div class="redes-sociales">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="nombre-empresa">KEDA VISION</p>
+        <p class="lema">Vigilamos por ti, incluso cuando duermes</p>
+        <div class="red-footer">
+            <a href="https://wa.me/1234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p class="copyright">DERECHOS DE AUTOR 2025</p>
+    </footer>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navUl = document.querySelector('nav ul');
+
+        hamburger.addEventListener('click', () => {
+            navUl.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const href = link.getAttribute('href');
+                // Basic input sanitization to prevent XSS
+                if (href && href.startsWith('#')) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                        navUl.classList.remove('active'); // Close menu on mobile
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

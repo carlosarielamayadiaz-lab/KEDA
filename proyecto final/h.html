@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de Monitoreo</title>
+  <style>
+    body{
+      background-image: url("images.jpeg");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      margin: 0;
+      height: 100%;
+
+    }
+    nav{
+      background-color: black;
+      padding: 10px;
+      text-align: center;
+      justify-content: center;
+      border-radius: 20px;
+      display: flex;
+      
+    }
+    nav ul{
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li{
+      display: inline-block;
+       margin: 0 10px;
+    }
+    nav ul li a{
+      color: white;
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      transition: transform 0.3s;
+     
+
+    }
+    nav ul li a:hover{
+      transform: scale(1.1);
+      color: yellow;
+      
+  } 
+  h1{
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 4px #000000;
+    font-size: 36px;
+    margin-top: 20px;
+    transition: transform 0.3s;
+    
+
+  }
+  h1:hover{
+    transform: scale(1.1);
+    color: yellow;
+  }
+  section{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+  }
+  .camara{
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+  }
+  .camara:hover{
+    transform: scale(1.05);
+  }
+
+  </style>
+</head>
+<body>
+<nav>
+  <ul>
+     <li><a href="#todas">TODAS</a></li>
+    <li><a href="#camaram"> CAMARA MOVIL</a></li>
+    <li><a href="#camaraw">CAMARA WIFI</a></li>
+    <li><a href="#camaraip">CAMARA IP</a></li>
+   
+    
+
+  </ul>
+</nav>
+
+  <h1>Centro de Monitoreo Local</h1>
+<section id="todas">
+  <!-- Cámara del celular -->
+  <div class="camara" id="camaram">
+    <h2>Cámara Móvil</h2>
+    <iframe src="http://192.168.80.36:4747/video"></iframe>
+  </div>
+  <div class="camara" id="camaram">
+    <h2>Cámara Móvil</h2>
+    <iframe src="http://192.168.80.36:4747/video"></iframe>
+  </div>
+  <div class="camara" id="camaraw">
+  <p>Cámara wifi</p>
+  <iframe src="http://192.168.1.42:8080/video"></iframe>
+  </div>
+  <div class="camara" id="camaraw">
+  <p>Cámara wifi</p>
+  <iframe src="http://192.168.1.42:8080/video"></iframe>
+  </div>
+  <!-- Cámara IP por Ethernet -->
+  <div class="camara" id="camaraip">
+    <h2>Cámara IP</h2>
+    <iframe src="http://192.168.0.120:8080/video"></iframe>
+
+  </div>
+</section>
+</body>
+</html>

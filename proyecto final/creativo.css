@@ -1,0 +1,634 @@
+body{
+    background-color: rgba(246, 247, 246, 0.815);
+    margin: 0;
+    padding: 0;
+     
+}
+section, header, div[id] {
+  scroll-margin-top: 120px; /* ajusta según la altura del nav */
+}
+html {
+  scroll-behavior: smooth;
+}
+
+nav {
+  position: fixed;          /* ✅ ahora queda fija arriba */
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  height: 100px;
+  background: linear-gradient(
+    to right,
+    rgba(197, 113, 113, 0.7),
+    rgba(74, 74, 148, 0.7)
+  );
+  border-radius: 20px;
+  z-index: 1000;            /* ✅ asegura que quede encima de todo */
+  margin-top: 20px;
+  backdrop-filter: blur(10px);
+}
+
+nav ul{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    
+}
+nav li{
+    font-size: 20px;
+    font-family:'Times New Roman', Times, serif;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    
+
+    
+    
+}
+.imagen img{
+    height: 80px;
+    width: 80px;
+    border-radius: 50%;
+    margin-right: 50px;
+    transition: transform 0.3s ease;
+}
+nav a{
+    display: inline-block;
+    padding: 8px 14px;
+    text-decoration: none;
+    color: rgb(240, 233, 233);
+    font-size: 20px;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    transition: transform 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    transform-origin: center center;
+    will-change: transform;
+    border-radius: 6px;
+  }
+
+  nav li:hover a {
+    color: rgb(10, 10, 10);
+    transform: scale(1.1);
+  }
+ header {
+  
+  background-image: url("54f4ee11-2786-416f-a4dd-95b55f3e75a2.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  display: flex;                    /* coloca texto e imagen lado a lado */
+  justify-content: space-between;   /* separa los dos lados */
+  align-items: center;              /* centra verticalmente */
+  height: 600px;                    /* altura del rectángulo */
+  width: 100%;
+  margin: 20px auto;
+  margin-bottom: 100px;
+  border:none;
+  border-radius: 20px;
+  overflow: hidden;                 /* evita que la imagen se salga del borde */
+  background-color: #f8f8f8;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+header .texto {
+   margin-left: 200px;
+    margin-top: 50px;
+    color: white;
+    z-index: 1; /* asegura que el texto esté encima del fondo */
+    background: rgba(0, 0, 0, 0.4); /* fondo semitransparente para mejorar legibilidad */
+    padding: 20px;
+    border-radius: 20px;
+    width: 40%;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    transition: background-color 0.3s ease;
+
+}
+  .titu{
+    color: rgb(231, 138, 24);
+    font-size:45px;
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    margin-top: 40px;
+    margin-left: 120px;
+    transition: 0.6s ease;
+    margin-bottom: 20px;
+    
+  }
+  .titu:hover{
+    color:rgb(231, 138, 24);
+    font-size: 55px;
+    cursor: pointer;    
+  }
+
+  .eslogan{
+    font-size: 30px;
+    text-align: left;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-left: 20px;
+    color: rgb(237, 237, 240);
+    transition: 0.6s ease;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+  .eslogan:hover{
+    color: rgb(27, 78, 218);
+    font-size: 35px;
+    cursor: pointer;
+
+  }
+  .info{
+    font-size: 15px;
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+   
+  }
+  header img {
+    margin-top: 50px;
+    height: 50%;                     /* cubre de arriba a abajo */
+    width: 25%;                       /* ocupa el 40% del ancho del header */
+    object-fit: cover;                /* recorta sin deformar */
+    transition: transform 0.6s ease; 
+    background-repeat: no-repeat;
+    background-size:cover;
+    background-position: center;
+    border-radius: 20px;
+    margin-right: 20px;
+    transition:  0.7s ease;
+    }
+    header img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      cursor: pointer;transform: translate(-100px, 25px);
+    }
+    .boton{
+        background-color: rgb(62, 187, 13);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-size: 15px;
+        font-family: 'Times New Roman', Times, serif;
+        margin-left: 200px;
+        margin-top: 15px;
+    }
+    .boton:hover{
+        transform: scale(1.2);
+        background-color: rgb(14, 85, 218);
+        cursor: pointer;
+        
+    }
+    
+    .titu2{
+        font-size: 30px;
+        font-weight: bold;
+        color: rgb(24, 22, 22);
+        text-align: center;
+        margin-bottom: 30px;
+        transition: 0.8s ease;
+        font-family: 'Times New Roman', Times, serif;
+       
+
+    }
+    .titu2:hover{
+      color:black;
+      font-size: 40px;
+      cursor: pointer;
+    }
+   
+.servicio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("descarga.jpeg"); /* 👉 coloca tu imagen aquí */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.2; /* ajusta la transparencia del fondo */
+  z-index: 0;
+  border-radius: 20px;
+}
+.servicio{
+    width: 95%;
+    margin: auto;
+    border:none;
+    border-radius: 20px;
+    background-color: #f5f5f5; /* Fondo suave */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    gap: 35px;
+    display: flex;
+  flex-wrap: wrap;           /* Permite que los artículos bajen a la siguiente línea */
+  justify-content: center;   /* Centra todos los artículos */
+  gap: 30px;                 /* Espacio entre artículos */
+  padding: 20px;
+  background-color: #f5f5f5; /* Fondo suave */
+  position: relative;
+}
+article{
+  width: 380px;
+  height: 380px;
+  border:none;
+  border-radius: 20px;
+  display: flex;
+  background-color: white;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  transition: 0.7s ease;
+  position: relative;
+  z-index: 1; /* asegura que los artículos estén encima del fondo */
+  
+}
+
+article:hover{
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  transform: scale(1.05);
+  cursor: pointer;
+}
+article p{
+  font-size: 20px;
+  font-weight: bold;
+  color:rgb(19, 18, 18)
+}
+article img{
+   width: 70%;
+  height: 130px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.saber{
+  background-color: rgb(14, 85, 218);
+  color: white;
+  width: 100px;
+  height: 50px;
+  border-radius: 30px;
+  border: none;
+  font-size: 15px;
+  font-weight: 200;
+  cursor: pointer;
+  transition: 0.3s ease;
+
+}
+.saber:hover{
+  background-color: rgb(0, 0, 0);
+  transform: scale(1.2);
+  cursor: pointer;
+
+
+}
+.nosotros {
+  
+  width: 95%;
+  background-image: url(grande.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 100px auto 0 auto;
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  padding: 40px 20px;
+  border: none;
+  color: white;
+  text-align: center;
+ 
+}
+.p{
+  font-size: 40px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: black;
+}
+.contenedor-nosotros{
+  display: flex;
+  flex-wrap: wrap;           /* Permite que los bloques bajen a la siguiente línea */
+  justify-content: space-around;   /* separa los bloques */
+  gap: 20px;                 /* Espacio entre bloques */
+}
+
+.contenedor{
+  flex: 1 1 calc(15% - 20px);   /* ✅ cada bloque ocupa casi la mitad del ancho */
+  background: rgba(240, 235, 235, 0.6);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.contenedor:hover {
+  transform: scale(1.05);
+}
+
+.contenedor img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+.contenedor p{
+  font-size: 18px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
+  color: rgb(250, 245, 245);
+}
+
+
+
+/* 📱 Responsivo: para pantallas pequeñas (celulares) */
+@media (max-width: 768px) {
+  .contenedor {
+    flex: 1 1 100%;   /* ✅ se vuelven de 1 en 1 */
+  }
+}
+.contacto{
+  width: 85%;
+  margin: 100px auto 50px auto;
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  padding: 40px 20px;
+  border: none;
+  text-align: center;
+}
+.redesp{
+  font-size: 30px;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
+  color: rgb(114, 47, 47);
+  margin-bottom: 30px;
+}
+.redes-sociales {
+  
+  display: flex;
+  justify-content: center;
+  gap:30px;
+
+}
+.redes-sociales a{
+  display: flex;
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+
+}
+.redes-sociales a[href*="facebook"] { background-color: #1877F2; }
+.redes-sociales a[href*="instagram"] { 
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+}
+.redes-sociales a[href*="wa.me"] { background-color: #25D366; }
+.redes-sociales a[href*="youtube"] { background-color: #fa0505; }
+
+/* Efecto al pasar el mouse */
+.redes-sociales a:hover {
+  transform: scale(1.2);
+}
+footer {
+  background-color: #111; /* Fondo oscuro */
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 3px solid #00bcd4;
+  width: 95%;
+  margin: auto;
+  border-radius: 20px;
+
+}
+
+footer p {
+  margin: 10px 0;
+}
+
+footer .red-footer a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  color: white;
+  background-color: #25D366; /* WhatsApp verde */
+  border-radius: 50%;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+  margin: 10px;
+}
+
+footer .red-footer a:hover {
+  transform: scale(1.2);
+}
+
+footer .nombre-empresa {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+footer .lema {
+  font-style: italic;
+  font-size: 16px;
+}
+
+footer .copyright {
+  font-size: 14px;
+  margin-top: 15px;
+  color: #aaa;
+}
+/* 🔹 Responsivo general */
+@media (max-width: 1200px) {
+  nav {
+    height: 80px;
+  }
+
+  nav ul li {
+    font-size: 18px;
+    margin-right: 15px;
+  }
+
+  .imagen img {
+    height: 60px;
+    width: 60px;
+    margin-right: 20px;
+  }
+
+  header {
+    flex-direction: column;
+    height: auto;
+    padding: 20px 10px;
+  }
+
+  header .texto {
+    width: 90%;
+    margin-left: 0;
+    margin-top: 20px;
+    padding: 15px;
+  }
+
+  header .titu {
+    font-size: 35px;
+    margin-left: 0;
+  }
+
+  .eslogan {
+    font-size: 22px;
+    margin-left: 0;
+  }
+
+  .info {
+    font-size: 14px;
+  }
+
+  header img {
+    width: 80%;
+    height: auto;
+    margin: 20px 0 0 0;
+  }
+
+  .boton {
+    margin-left: 0;
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+
+/* 🔹 Pantallas medianas (tablet) */
+@media (max-width: 992px) {
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .servicio article {
+    width: 45%;
+    height: auto;
+  }
+
+  .contenedor-nosotros .contenedor {
+    flex: 1 1 45%;
+  }
+}
+
+/* 🔹 Pantallas pequeñas (celulares) */
+@media (max-width: 768px) {
+  nav {
+    width: 100%;
+    height: 60px;
+    padding: 0 10px;
+  }
+
+  nav ul {
+    flex-direction: column;
+    display: none;
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+
+  nav ul li {
+    margin: 10px 0;
+    font-size: 16px;
+  }
+
+  header .texto {
+    width: 95%;
+    margin: 10px auto;
+    padding: 10px;
+  }
+
+  .titu {
+    font-size: 28px;
+  }
+
+  .eslogan {
+    font-size: 18px;
+  }
+
+  .info {
+    font-size: 13px;
+  }
+
+  header img {
+    width: 90%;
+    height: auto;
+  }
+
+  .boton {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .servicio article {
+    width: 90%;
+    margin: 10px auto;
+  }
+
+  .contenedor-nosotros {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .contenedor-nosotros .contenedor {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  .contacto {
+    width: 90%;
+    padding: 30px 15px;
+  }
+
+  footer {
+    padding: 20px 10px;
+  }
+}
+
+/* 🔹 Pantallas muy pequeñas (menos de 480px) */
+@media (max-width: 480px) {
+  .titu {
+    font-size: 22px;
+  }
+
+  .eslogan {
+    font-size: 16px;
+  }
+
+  .info {
+    font-size: 12px;
+  }
+
+  nav ul li {
+    font-size: 14px;
+  }
+
+  header .texto {
+    padding: 8px;
+  }
+
+  .boton {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+
+  .servicio article {
+    width: 95%;
+  }
+
+  .contenedor-nosotros .contenedor img {
+    max-width: 100%;
+  }
+}
+
+
